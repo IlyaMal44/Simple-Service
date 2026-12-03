@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: simple-service
+  labels:
+    app: simple-service
+    release: prometheus
+spec:
+  groups:
+    - name: anomalies
+      rules:
+        - alert: HighAnomalyRate
+          expr: increase(anomaly_total[1m]) > 5
+          for: 0m
+          labels:
+            severity: warning
+          annotations:
+            summary: аномалий больше 5 в минуту

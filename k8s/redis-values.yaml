@@ -1,0 +1,25 @@
+# официальный образ не пуллится, взял bitnamilegacy
+architecture: standalone
+auth:
+  enabled: false
+master:
+  persistence:
+    enabled: false
+  resources:
+    requests:
+      cpu: 20m
+      memory: 64Mi
+commonConfiguration: |-
+  maxmemory 64mb
+  maxmemory-policy allkeys-lru
+global:
+  security:
+    allowInsecureImages: true
+image:
+  registry: docker.io
+  repository: bitnamilegacy/redis
+  tag: 7.4.1-debian-12-r0
+volumePermissions:
+  enabled: false
+metrics:
+  enabled: false

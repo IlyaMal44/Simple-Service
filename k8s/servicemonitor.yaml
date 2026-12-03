@@ -1,0 +1,15 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: simple-service
+  labels:
+    app: simple-service
+    release: prometheus
+spec:
+  selector:
+    matchLabels:
+      app: simple-service
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s

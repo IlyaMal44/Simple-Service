@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-dashboard-rps
+  labels:
+    grafana_dashboard: "1"
+data:
+  rps.json: |
+    {"title":"RPS","uid":"rps","schemaVersion":39,"version":1,"panels":[{"type":"timeseries","title":"RPS","gridPos":{"h":8,"w":24,"x":0,"y":0},"targets":[{"expr":"sum(rate(http_requests_total[1m]))","refId":"A"}]}]}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-dashboard-latency
+  labels:
+    grafana_dashboard: "1"
+data:
+  latency.json: |
+    {"title":"Latency","uid":"latency","schemaVersion":39,"version":1,"panels":[{"type":"timeseries","title":"p95 latency","gridPos":{"h":8,"w":24,"x":0,"y":0},"targets":[{"expr":"histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[1m])) by (le))","refId":"A"}]}]}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-dashboard-anomalies
+  labels:
+    grafana_dashboard: "1"
+data:
+  anomalies.json: |
+    {"title":"Anomalies","uid":"anomalies","schemaVersion":39,"version":1,"panels":[{"type":"timeseries","title":"anomaly_rate","gridPos":{"h":8,"w":24,"x":0,"y":0},"targets":[{"expr":"anomaly_rate","refId":"A"},{"expr":"increase(anomaly_total[1m])","refId":"B"}]}]}
