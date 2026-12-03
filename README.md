@@ -1,6 +1,6 @@
 # Simple-Service: High-load Go microservice with real-time analytics
 
-Сервис метрик на Go: скользящее среднее по 50 событиям, аномалия при z-score больше 2, кэш в Redis, метрики Prometheus. Крутится в Minikube.
+Микросервис на Go для потоковой обработки метрик IoT. Архитектура построена на базе горутин и каналов для неблокирующей обработки входящих данных. Реализована статистическая аналитика: скользящее среднее по окну из 50 событий и детектор аномалий на основе z-score (порог >2σ). Redis используется как общий стейт и кэш для ответов, Prometheus — для сбора метрик. Развертывание — в Kubernetes с настроенными HPA (масштабирование по CPU) и NGINX Ingress
 
 ## Локально
 
@@ -24,6 +24,6 @@ helm install redis oci://registry-1.docker.io/bitnamicharts/redis -f k8s/redis-v
 kubectl apply -f k8s/servicemonitor.yaml -f k8s/prometheusrule.yaml -f k8s/grafana-dashboards.yaml
 ```
 
-Prometheus, Grafana и Alertmanager в этом Minikube уже стояли (kube-prometheus-stack). Сервис к ним подключен через ServiceMonitor, дашборды подхватываются из ConfigMap.
+Prometheus, Grafana и Alertmanager в этом Minikube уже стояли (kube-prometheus-stack). Сервис к ним подключен через ServiceMonitor, дашборды подхватываются из ConfigMap
 
 Grafana: `kubectl port-forward -n monitoring svc/prometheus-grafana 3000:80`, логин `admin`, пароль `Sentiment-Lab-2026`.
